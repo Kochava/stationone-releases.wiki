@@ -71,8 +71,6 @@ Asana has chosen not to include the following features in their V2 MCP server. T
 - **Time periods** — Browsing time periods
 - **Workspace discovery** — Listing available workspaces
 
-If you rely on any of these features, you can request them directly from Asana on the [Asana Developer Forum](https://forum.asana.com/).
-
 ---
 
 ## How to Migrate
