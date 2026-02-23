@@ -75,7 +75,8 @@ Asana has chosen not to include the following features in their V2 MCP server. T
 
 ## How to Migrate
 
-### In StationOne Desktop App
+Please refer to [MCP Migration Steps](MCP-Migration-Guides.md) for detailed instructions on how to update your agents and workflows to use the new Asana V2 tools.
+
 
 1. **Disconnect from V1** (if connected):
    - Go to Integrations → Asana (V1 - Deprecated)
@@ -85,23 +86,6 @@ Asana has chosen not to include the following features in their V2 MCP server. T
    - Go to Integrations → Asana
    - Click "Connect"
    - Follow the authorization flow
-
-3. **Update Agent Workflows** (if applicable):
-   - In Agent Forge, for agents that were using Asana tools, go to Edit agent
-   - In the Workflows section, click on the Step(s) using Asana
-   - Select the Tools button and ensure the new Asana tools are selected
-   - Also remove the `asana_` prefix from any tool names referenced in the Prompt
-   - Example: Change `asana_create_task` to `create_task`
-
-4. **Update Operators** (if applicable):
-   - Navigate to Workspace Settings
-   - Click on Operators
-   - Edit each operator that had Asana tools assigned
-   - Review and update the tools assigned to the operator to use the new Asana V2 tools
-
-### Testing Your Migration
-
-After migrating, run your agents that use Asana tools and verify they work as expected. If everything runs smoothly, your migration is complete!
 
 ---
 
