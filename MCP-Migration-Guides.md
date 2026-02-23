@@ -1,5 +1,3 @@
-# MCP Migration Guides
-
 When a third-party provider releases a new version of their MCP server, you may need to update your StationOne connection and workflows. This page outlines the general migration process. Refer to the individual guides below for provider-specific details.
 
 ---
