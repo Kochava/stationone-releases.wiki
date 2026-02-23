@@ -2,82 +2,76 @@
 
 ## ⚠️ Important Notice: V1 Deprecation
 
-**The Asana V1 MCP Server will be shut down on May 11, 2026.**
+**Asana is shutting down their V1 MCP Server on May 11, 2026.**
 
-All users must migrate to the new Asana V2 integration before this date to maintain access to Asana functionality. The V1 server will stop working after May 11, 2026.
+Asana has released a new version (V2) of their MCP server and will be discontinuing the previous version (V1). This is a change driven by Asana — StationOne has updated its integration accordingly to support the new version.
 
----
-
-## Why Migrate to V2?
-
-Asana V2 brings significant improvements:
-
-- **✨ Workspace-Scoped Authorization** - Cleaner permissions model with focused workspace access
-- **🚀 Streamable HTTP Transport** - More reliable and performant connection handling
-- **🎯 Simplified Tool Set** - Streamlined from 43 tools to 15 core tools for better usability
-- **🔧 Easier Setup** - Standard OAuth2 flow without complex registration
-- **📊 Better Performance** - Improved response times and stability
+All users must migrate to the new Asana V2 integration before May 11, 2026 to maintain access to Asana functionality.
 
 ---
 
-## What's Changed?
+## Why Is This Happening?
 
-### Connection Type
-- **V1**: SSE (Server-Sent Events) transport
-- **V2**: Streamable HTTP transport
+Asana has rebuilt their MCP server from the ground up. The new version (V2) includes:
 
-### Authentication
-- **V1**: MCP Auth with dynamic client registration
-- **V2**: Standard OAuth2 flow
-
-### Tool Naming
-- **V1**: Tools prefixed with `asana_` (e.g., `asana_create_task`)
-- **V2**: Clean names without prefix (e.g., `create_task`)
-
-### Tool Count
-- **V1**: 43 tools
-- **V2**: 15 focused tools
+- **Simpler authorization** — Connecting your Asana account is now easier and more straightforward
+- **Fewer, more focused tools** — Streamlined from 43 tools down to 15 core tools for better usability
+- **Better performance** — Improved response times and stability
 
 ---
 
-## Tool Comparison
+## What Does This Mean for You?
 
-### ✅ Available in V2
+### Fewer tools available
 
-| V2 Tool | V1 Equivalent | Purpose |
-|---------|---------------|---------|
-| `search_objects` | `asana_typeahead_search` | Search for tasks, projects, users, goals, teams, tags, and custom fields |
-| `get_user` | `asana_get_user` | Get user details by ID, email, or "me" |
-| `get_workspace_users` | `asana_get_workspace_users` | List all users in a workspace |
-| `get_projects` | `asana_get_projects` | List projects filtered by workspace or team |
-| `get_project` | `asana_get_project` | Get detailed project information |
-| `create_project` | `asana_create_project` | Create a new project |
-| `get_portfolios` | `asana_get_portfolios` | List portfolios you own |
-| `get_portfolio` | `asana_get_portfolio` | Get portfolio details and contents |
-| `get_items_for_portfolio` | `asana_get_items_for_portfolio` | List projects and goals in a portfolio |
-| `search_tasks` | `asana_search_tasks` | Advanced task search with filters |
-| `get_tasks` | `asana_get_tasks` | List tasks by project, section, tag, or user |
-| `get_task` | `asana_get_task` | Get full task details |
-| `create_task` | `asana_create_task` | Create a new task |
-| `update_task` | `asana_update_task` | Update task properties |
-| `get_status_overview` | *(new in V2)* | Get status summary for projects/portfolios |
+Asana has reduced the number of available tools from 43 to 15. The core tools you use most — searching, creating and updating tasks, browsing projects and portfolios — are all still available.
 
-### ❌ Not Available in V2
+However, some less common features have been removed by Asana in V2 (see [details below](#features-no-longer-available-in-v2)).
 
-The following V1 tools have been removed in V2. If you rely on these features, please contact support:
+### Tool names have changed
 
-- **Goals Management**: `create_goal`, `update_goal`, `update_goal_metric`, `get_goals`, `get_goal`, `get_parent_goals_for_goal`
-- **Project Sections**: `get_project_sections`
-- **Project Status Updates**: `get_project_status`, `get_project_statuses`, `create_project_status`
-- **Project Metrics**: `get_project_task_counts`
-- **Team Queries**: `get_projects_for_team`, `get_projects_for_workspace`, `get_teams_for_workspace`, `get_teams_for_user`, `get_team_users`
-- **Task Stories/Comments**: `get_stories_for_task`, `create_task_story`
-- **Task Dependencies**: `set_task_dependencies`, `set_task_dependents`, `set_parent_for_task`
-- **Task Followers**: `add_task_followers`, `remove_task_followers`
-- **Task Deletion**: `delete_task`
-- **Attachments**: `get_attachment`, `get_attachments_for_object`
-- **Time Periods**: `get_time_period`, `get_time_periods`
-- **Workspace Discovery**: `list_workspaces`
+Tool names no longer have the `asana_` prefix. For example, `asana_create_task` is now just `create_task`. If you have agents with custom workflows that reference Asana tools by name, you'll need to update them (see migration steps below).
+
+---
+
+## Tools Available in V2
+
+| Tool | What it does |
+|------|-------------|
+| `search_objects` | Search for tasks, projects, users, goals, teams, tags, and custom fields |
+| `get_user` | Get user details by ID, email, or "me" |
+| `get_workspace_users` | List all users in a workspace |
+| `get_projects` | List projects filtered by workspace or team |
+| `get_project` | Get detailed project information |
+| `create_project` | Create a new project |
+| `get_portfolios` | List portfolios you own |
+| `get_portfolio` | Get portfolio details and contents |
+| `get_items_for_portfolio` | List projects and goals in a portfolio |
+| `search_tasks` | Advanced task search with filters |
+| `get_tasks` | List tasks by project, section, tag, or user |
+| `get_task` | Get full task details |
+| `create_task` | Create a new task |
+| `update_task` | Update task properties |
+| `get_status_overview` | Get status summary for projects/portfolios (new in V2) |
+
+## Features No Longer Available in V2
+
+Asana has chosen not to include the following features in their V2 MCP server. These are **not available in StationOne or any other MCP client** — this is an Asana limitation, not a StationOne one.
+
+- **Goals management** — Creating, updating, and browsing goals
+- **Project sections** — Listing sections within a project
+- **Project status updates** — Creating and viewing project status posts
+- **Project metrics** — Getting task counts for a project
+- **Team queries** — Listing teams, team members, and team projects
+- **Task comments** — Reading and posting comments on tasks
+- **Task dependencies** — Setting dependencies between tasks
+- **Task followers** — Adding or removing followers on tasks
+- **Task deletion** — Deleting tasks
+- **Attachments** — Viewing attachments on tasks or projects
+- **Time periods** — Browsing time periods
+- **Workspace discovery** — Listing available workspaces
+
+If you rely on any of these features, you can request them directly from Asana on the [Asana Developer Forum](https://forum.asana.com/).
 
 ---
 
@@ -92,7 +86,7 @@ The following V1 tools have been removed in V2. If you rely on these features, p
 2. **Connect to V2**:
    - Go to Integrations → Asana
    - Click "Connect"
-   - Follow the OAuth authorization flow
+   - Follow the authorization flow
 
 3. **Update Agent Workflows** (if applicable):
    - In Agent Forge, for agents that were using Asana tools, go to Edit agent
@@ -101,15 +95,15 @@ The following V1 tools have been removed in V2. If you rely on these features, p
    - Also remove the `asana_` prefix from any tool names referenced in the Prompt
    - Example: Change `asana_create_task` to `create_task`
 
+4. **Update Operators** (if applicable):
+   - Navigate to Workspace Settings
+   - Click on Operators
+   - Edit each operator that had Asana tools assigned
+   - Review and update the tools assigned to the operator to use the new Asana V2 tools
+
 ### Testing Your Migration
 
-After connecting to V2, test basic functionality in a chat:
-
-```
-Create a task called "Test V2 Migration" in [your project]
-```
-
-If the task is created successfully, your migration is complete!
+After migrating, run your agents that use Asana tools and verify they work as expected. If everything runs smoothly, your migration is complete!
 
 ---
 
@@ -117,24 +111,16 @@ If the task is created successfully, your migration is complete!
 
 | Date | Event |
 |------|-------|
-| **February 11, 2026** | V2 released; migration period begins |
-| **May 11, 2026** | ⚠️ V1 shutdown - all V1 connections will stop working |
-
----
-
-## Need Help?
-
-- **Questions about missing tools?** Check the [V2 Tool Comparison](#tool-comparison) to find V2 equivalents
-- **Feature requests?** Asana controls the V2 tool set - visit [Asana Developer Forum](https://forum.asana.com/) to request features
+| **February 11, 2026** | V2 available; migration period begins |
+| **May 11, 2026** | ⚠️ V1 shutdown — all V1 connections will stop working |
 
 ---
 
 ## Additional Resources
 
 - [Asana V2 MCP Server Announcement](https://forum.asana.com/t/new-v2-mcp-server-now-generally-available/1122647)
-- [Asana Developer Console](https://developers.asana.com/)
-- [MCP Protocol Specification](https://modelcontextprotocol.io/)
+- [Asana Developer Forum](https://forum.asana.com/) — For feature requests and questions about V2 tools
 
 ---
 
-**Last Updated**: February 19, 2026
+**Last Updated**: February 23, 2026
