@@ -75,7 +75,7 @@ Asana has chosen not to include the following features in their V2 MCP server. T
 
 ## How to Migrate
 
-Please refer to [MCP Migration Steps](MCP-Migration-Guides.md) for detailed instructions on how to update your agents and workflows to use the new Asana V2 tools.
+Please refer to [MCP Migration Steps](MCP-Migration-Guides) for detailed instructions on how to update your agents and workflows to use the new Asana V2 tools.
 
 
 1. **Disconnect from V1** (if connected):
